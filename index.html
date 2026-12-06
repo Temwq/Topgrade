@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Topgrade brings your academic work, business, schedule, and budget together.">
+  <title>Topgrade — Your week, in focus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Topgrade home"><span class="brand-mark">t.</span><span>topgrade</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="schedule"><span class="nav-icon">▦</span>Calendar</button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">☑</span>My tasks <span class="nav-count" id="task-count">0</span></button>
+        <button class="nav-item" data-view="budget"><span class="nav-icon">◉</span>Budget & goals</button>
+        <button class="nav-item" data-view="workflows"><span class="nav-icon">✳</span>AI workflows <span class="new-badge">NEW</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="focus-card"><div class="focus-spark">✦</div><strong>Make room for focus</strong><p>A good plan leaves space to do your best work.</p><button class="text-button" data-action="open-workflows">Explore workflows <span>→</span></button></div>
+        <button class="profile"><span class="avatar">T</span><span class="profile-copy"><strong>Temwq</strong><small>Personal workspace</small></span><span class="profile-more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div><div class="top-actions"><span class="today-label" id="top-date"></span><button class="icon-button" id="quick-add" aria-label="Add a task" title="Add a task">＋</button><button class="avatar top-avatar" aria-label="Profile">T</button></div></header>
+      <div class="content" id="view-container"></div>
+      <footer class="footer-note">Your all-in-one student & business workspace <span>·</span> Built for your next big thing</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="task-dialog" class="modal"><form id="task-form" method="dialog"><div class="modal-head"><div><span class="eyebrow">MAKE IT HAPPEN</span><h2>Add a task</h2></div><button class="close-button" type="button" data-action="close-modal" aria-label="Close">×</button></div><label>Task name<input name="title" required maxlength="100" placeholder="What needs to get done?"></label><div class="form-row"><label>Area<select name="category"><option>Academic</option><option>Business</option><option>Personal</option></select></label><label>Due date<input name="due" type="date" required></label></div><div class="form-row"><label>Estimated time<select name="duration"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></label><label>Importance<select name="importance"><option value="1">Normal</option><option value="2">Important</option><option value="3">Critical</option></select></label></div><label class="check-label"><input name="schedule" type="checkbox" checked> Add a suggested focus block to my calendar</label><div class="modal-actions"><button class="button secondary" type="button" data-action="close-modal">Cancel</button><button class="button primary" type="submit">Add to my plan <span>→</span></button></div></form></dialog>
+  <dialog id="expense-dialog" class="modal"><form id="expense-form" method="dialog"><div class="modal-head"><div><span class="eyebrow">STAY ON TRACK</span><h2>Log an expense</h2></div><button class="close-button" type="button" data-action="close-modal" aria-label="Close">×</button></div><label>Description<input name="title" required maxlength="80" placeholder="e.g. Textbooks"></label><div class="form-row"><label>Amount ($)<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Category<select name="category"><option>Academic</option><option>Business</option><option>Living</option><option>Transport</option><option>Other</option></select></label></div><div class="modal-actions"><button class="button secondary" type="button" data-action="close-modal">Cancel</button><button class="button primary" type="submit">Save expense</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
